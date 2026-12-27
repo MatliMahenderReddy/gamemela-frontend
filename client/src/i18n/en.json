@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "home": "Home",
+    "games": "Games",
+    "join": "Join room",
+    "skip": "Skip to content",
+    "language": "Language"
+  },
+  "footer": "Family-friendly games for everyone. No sign-up needed.",
+  "home": {
+    "title": "Games for everyone",
+    "intro": "Quick, easy games for families, friends, couples, kids and grandparents. Play on one device or join together from your own phones.",
+    "play": "Play now",
+    "create": "Create room",
+    "join": "Join room"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back"
+  }
+}
