@@ -193,12 +193,11 @@ export function HeroArt() {
       >
         <p className="mb-2 font-display text-sm font-bold text-white/70">Scores</p>
         {[
-          ['Asha', 8, 'w-[88%]', 'bg-sun'],
-          ['Ravi', 6, 'w-[66%]', 'bg-mint'],
-          ['Meena', 4, 'w-[44%]', 'bg-sky'],
+          ['Chandamama', 8, 'w-[88%]', 'bg-sun'],
+          ['Mahi', 6, 'w-[66%]', 'bg-mint'],
         ].map(([n, s, w, c]) => (
           <div key={n as string} className="mb-1.5 flex items-center gap-2 text-sm font-bold">
-            <span className="w-12">{n}</span>
+            <span className="w-[5.5rem] truncate">{n}</span>
             <span className="h-2.5 flex-1 rounded-full bg-white/15">
               <span className={`block h-full rounded-full ${w} ${c}`} />
             </span>
