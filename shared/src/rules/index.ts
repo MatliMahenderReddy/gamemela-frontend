@@ -24,6 +24,7 @@ export const GAME_MODULES: Record<string, AnyGameModule> = {
 };
 export * from './online';
 export * from './tic-tac-toe';
+export * from './ludo';
 export * from './would-you-rather';
 export * from './who-knows-me-best';
 export * from './dumb-charades';

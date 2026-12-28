@@ -248,3 +248,38 @@ h3 {
 .stage :focus-visible {
   outline-color: var(--color-sun);
 }
+
+/* Ludo: the dice pops when a new number lands, movable pieces gently pulse. */
+@media (prefers-reduced-motion: no-preference) {
+  .ludo-die {
+    animation: ludo-die 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .ludo-pulse {
+    animation: ludo-pulse 1.1s ease-in-out infinite;
+  }
+  @keyframes ludo-die {
+    0% {
+      transform: rotate(-200deg) scale(0.4);
+      opacity: 0.3;
+    }
+    70% {
+      transform: rotate(12deg) scale(1.12);
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(0) scale(1);
+    }
+  }
+  @keyframes ludo-pulse {
+    50% {
+      transform: scale(1.14);
+    }
+  }
+}
+
+/* A piece you can move: white gap + violet ring, visible on every board colour. */
+.ludo-ring {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 5px #6c4df6;
+}

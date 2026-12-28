@@ -200,4 +200,23 @@ export const GAMES: readonly GameMeta[] = [
     ],
     status: 'published',
   },
+  {
+    slug: 'ludo',
+    title: 'Ludo',
+    emoji: '🎲',
+    category: 'family',
+    description: 'Roll the dice, race your four pieces home and send rivals back to the yard.',
+    minPlayers: 2,
+    maxPlayers: 4,
+    modes: ['online'],
+    languages: ['en'],
+    estimatedMinutes: 20,
+    howToPlay: [
+      'Roll the dice. A six brings a piece out of the yard and gives you another roll.',
+      'Move a piece forward by the number rolled. Land on a rival to send it back to its yard.',
+      'Star squares and start squares are safe. You need the exact number to reach home.',
+      'The first player to bring all four pieces home wins.',
+    ],
+    status: 'published',
+  },
 ];

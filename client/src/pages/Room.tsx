@@ -194,7 +194,11 @@ function RoomView({ creds }: { creds: StoredRoom }) {
       : 'Everyone is ready!';
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-5">
+    <div
+      className={`mx-auto flex flex-col gap-5 ${
+        room.gameSlug === 'ludo' && room.status !== 'waiting' ? 'max-w-5xl' : 'max-w-xl'
+      }`}
+    >
       {r.conn !== 'connected' && (
         <Banner tone="info">
           {r.conn === 'reconnecting'

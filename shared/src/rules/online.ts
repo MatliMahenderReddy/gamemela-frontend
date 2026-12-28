@@ -1,4 +1,5 @@
 import { dumbCharades } from './dumb-charades';
+import { ludo } from './ludo';
 import { ticTacToe } from './tic-tac-toe';
 import type { OnlineGameModule } from './types';
 import { whoKnowsMeBest } from './who-knows-me-best';
@@ -9,9 +10,10 @@ export type AnyOnlineModule = OnlineGameModule<any, any, any, any>;
 
 export const ONLINE_GAME_MODULES: Record<string, AnyOnlineModule> = {
   'tic-tac-toe': ticTacToe,
+  ludo,
   'would-you-rather': wouldYouRather,
   'who-knows-me-best': whoKnowsMeBest,
   'dumb-charades': dumbCharades,
 };
 
-export { dumbCharades, ticTacToe, whoKnowsMeBest, wouldYouRather };
+export { dumbCharades, ludo, ticTacToe, whoKnowsMeBest, wouldYouRather };

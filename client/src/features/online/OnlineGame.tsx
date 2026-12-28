@@ -2,12 +2,14 @@ import {
   ONLINE_GAME_MODULES,
   type CharadesView,
   type GameStatePayload,
+  type LudoView,
   type Player,
   type TttView,
   type WkmbView,
   type WyrView,
 } from '@gamemela/shared';
 import { DcOnline } from './DcOnline';
+import { LudoOnline } from './LudoOnline';
 import { FinalResults, type Send } from './shared';
 import { TttOnline } from './TttOnline';
 import { WkmbOnline } from './WkmbOnline';
@@ -24,6 +26,7 @@ const opts = (vals: number[], suffix = ''): Array<[string, string]> =>
 /** Host-editable options per game (the server validates them again). */
 export const ONLINE_SETTING_FIELDS: Record<string, SettingField[]> = {
   'tic-tac-toe': [],
+  ludo: [{ key: 'seconds', label: 'Seconds per move', options: opts([20, 30, 45, 60]) }],
   'would-you-rather': [
     { key: 'rounds', label: 'Rounds', options: opts([5, 8, 10, 15]) },
     { key: 'seconds', label: 'Seconds to vote', options: opts([15, 30, 45, 60]) },
@@ -59,6 +62,7 @@ export function OnlineGame({
   return (
     <div className="flex flex-col gap-4">
       {slug === 'tic-tac-toe' && <TttOnline view={game.view as TttView} {...common} />}
+      {slug === 'ludo' && <LudoOnline view={game.view as LudoView} {...common} />}
       {slug === 'would-you-rather' && <WyrOnline view={game.view as WyrView} {...common} />}
       {slug === 'who-knows-me-best' && <WkmbOnline view={game.view as WkmbView} {...common} />}
       {slug === 'dumb-charades' && <DcOnline view={game.view as CharadesView} {...common} />}

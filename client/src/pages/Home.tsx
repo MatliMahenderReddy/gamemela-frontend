@@ -10,13 +10,14 @@ import { fetchGames } from '../services/api';
 // Hand-picked lists (we do not collect play statistics, so "popular" is an editorial pick).
 const FEATURED = ['emoji-quiz', 'dumb-charades', 'telugu-riddles'];
 const POPULAR = [
+  'ludo',
   'tic-tac-toe',
   'would-you-rather',
   'truth-or-dare',
   'rapid-fire',
   'spin-the-wheel',
 ];
-const NEW = ['telugu-riddles', 'dumb-charades', 'who-knows-me-best', 'tic-tac-toe'];
+const NEW = ['ludo', 'telugu-riddles', 'dumb-charades', 'who-knows-me-best', 'tic-tac-toe', 'ludo'];
 
 const pick = (all: GameMeta[], slugs: string[]) =>
   slugs.map((s) => all.find((g) => g.slug === s)).filter((g): g is GameMeta => !!g);
