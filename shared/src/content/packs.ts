@@ -8,7 +8,7 @@ export const BUILTIN_PACKS: QuizPack[] = [
   makeBuiltinPack(
     'guess-the-movie-en',
     'guess-the-movie',
-    'Guess the Movie (English)',
+    'Guess the Movie (Telugu films)',
     MOVIE_ITEMS,
   ),
 ];

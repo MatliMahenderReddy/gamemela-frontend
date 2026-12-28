@@ -292,3 +292,42 @@ describe('truth or dare', () => {
     expect(() => start('family', 1, 1)).toThrow(GameError);
   });
 });
+
+describe('Guess the Movie (Telugu films)', () => {
+  it('has exactly 18 movies, each with 4 clues that never give the title away early', () => {
+    expect(MOVIE_ITEMS).toHaveLength(18);
+    for (const item of MOVIE_ITEMS) {
+      expect(item.clues).toHaveLength(4);
+      expect(item.category).toBe('Telugu movie');
+      const title = normalizeAnswer(item.reveal);
+      for (const clue of item.clues.slice(0, 2)) {
+        expect(normalizeAnswer(clue)).not.toContain(title);
+      }
+    }
+  });
+  it('accepts the English title, a common spelling and the Telugu title', () => {
+    const bahu = MOVIE_ITEMS.find((i) => i.id === 'baahubali')!;
+    const ok = (g: string) => bahu.answers.some((a) => normalizeAnswer(a) === normalizeAnswer(g));
+    expect(ok('baahubali')).toBe(true);
+    expect(ok('BAHUBALI!')).toBe(true);
+    expect(ok('బాహుబలి')).toBe(true);
+    expect(ok('Titanic')).toBe(false);
+  });
+  it('every film accepts its own title and a Telugu-script answer', () => {
+    for (const item of MOVIE_ITEMS) {
+      expect(item.answers.map(normalizeAnswer)).toContain(normalizeAnswer(item.reveal));
+      expect(item.answers.some((a) => /[\u0C00-\u0C7F]/.test(a))).toBe(true);
+    }
+  });
+});
+
+describe('Emoji Quiz includes Telugu movies', () => {
+  it('has at least 12 Telugu movies, each answerable in English and Telugu', () => {
+    const telugu = EMOJI_ITEMS.filter((i) => i.category === 'Telugu movie');
+    expect(telugu.length).toBeGreaterThanOrEqual(12);
+    for (const item of telugu) {
+      expect(item.answers.some((a) => /[\u0C00-\u0C7F]/.test(a))).toBe(true);
+      expect(item.clues[0]).toMatch(/\p{Extended_Pictographic}/u);
+    }
+  });
+});
