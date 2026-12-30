@@ -66,10 +66,14 @@ export function JoinRoom() {
   return (
     <form
       onSubmit={submit}
-      className="mx-auto flex max-w-xl flex-col gap-5 rounded-3xl bg-white p-5 shadow-sm sm:p-8"
+      className="mx-auto flex max-w-xl flex-col gap-5 overflow-hidden rounded-3xl bg-white p-5 shadow-md ring-1 ring-indigo-100 sm:p-8"
       noValidate
     >
-      <h1 className="text-3xl sm:text-4xl">Join a room</h1>
+      <div>
+        <p className="eyebrow">Join the fun</p>
+        <h1 className="text-3xl sm:text-4xl">Join a room</h1>
+        <p className="mt-1 text-slate-700">Enter the code your host shared with you.</p>
+      </div>
 
       <label className="flex flex-col gap-1 font-bold">
         Room code

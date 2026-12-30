@@ -82,25 +82,23 @@ export function Logo({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6c4df6" />
-          <stop offset="1" stopColor="#ff6b5e" />
+        <linearGradient id="mw-tile" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7f5cf8" />
+          <stop offset="1" stopColor="#2d1b73" />
         </linearGradient>
+        <linearGradient id="mw-moon" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff4c9" />
+          <stop offset="1" stopColor="#ffb938" />
+        </linearGradient>
+        <mask id="mw-crescent">
+          <rect width="40" height="40" fill="#fff" />
+          <circle cx="24.5" cy="16.5" r="9.5" fill="#000" />
+        </mask>
       </defs>
-      <rect width="40" height="40" rx="12" fill="url(#lg)" />
-      <rect
-        x="9"
-        y="9"
-        width="22"
-        height="22"
-        rx="6"
-        fill="#fff"
-        opacity="0.95"
-        transform="rotate(-8 20 20)"
-      />
-      <circle cx="15.5" cy="15.5" r="2.2" fill="#6c4df6" transform="rotate(-8 20 20)" />
-      <circle cx="24.5" cy="24.5" r="2.2" fill="#ff6b5e" transform="rotate(-8 20 20)" />
-      <circle cx="20" cy="20" r="2.2" fill="#0b1030" transform="rotate(-8 20 20)" />
+      <rect width="40" height="40" rx="12" fill="url(#mw-tile)" />
+      <circle cx="19" cy="21" r="11" fill="url(#mw-moon)" mask="url(#mw-crescent)" />
+      <path d="M29.5 9l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#ff8a70" />
+      <circle cx="31.5" cy="26" r="1.2" fill="#fff" opacity="0.85" />
     </svg>
   );
 }
@@ -160,17 +158,47 @@ export const CheckIcon = () => (
   </svg>
 );
 
-/** Hero artwork: three floating mini game screens (Tic Tac Toe, emoji question, scoreboard). */
+/**
+ * Hero artwork: a glowing moon over floating mini game screens (Tic Tac Toe, emoji question, scoreboard)
+ * and a few game tiles. Pure CSS/SVG, decorative only.
+ */
 export function HeroArt() {
   const cell =
     'grid size-11 place-items-center rounded-xl bg-indigo-50 font-display text-2xl font-bold';
+  const tile =
+    'absolute grid size-14 animate-float place-items-center rounded-2xl text-3xl shadow-md ring-1 ring-white/40 sm:size-16 sm:text-4xl';
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto h-[19rem] w-full max-w-[26rem] sm:h-[24rem]"
+      className="relative mx-auto h-[21rem] w-full max-w-[28rem] sm:h-[27rem]"
     >
+      <div className="moon absolute -right-2 -top-2 size-36 sm:size-44" />
+      <svg viewBox="0 0 120 120" className="absolute -left-4 top-0 size-24 text-moon opacity-80">
+        <path
+          d="M60 10l4 14 14 4-14 4-4 14-4-14-14-4 14-4zM100 70l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"
+          fill="currentColor"
+        />
+      </svg>
       <div
-        className="absolute left-0 top-6 w-[11.5rem] animate-float rounded-3xl bg-white p-4 shadow-md sm:w-[13rem]"
+        className={`${tile} right-[3%] bottom-[2%] bg-gradient-to-br from-orange-400 to-red-500 [animation-delay:-1s]`}
+        style={{ ['--r' as string]: '-8deg' }}
+      >
+        🏎️
+      </div>
+      <div
+        className={`${tile} left-[0%] bottom-[22%] bg-gradient-to-br from-cyan-400 to-indigo-500 [animation-delay:-3s]`}
+        style={{ ['--r' as string]: '8deg' }}
+      >
+        💎
+      </div>
+      <div
+        className={`${tile} right-[34%] top-[2%] bg-gradient-to-br from-violet-400 to-pink-500 [animation-delay:-5s]`}
+        style={{ ['--r' as string]: '4deg' }}
+      >
+        🎲
+      </div>
+      <div
+        className="absolute left-0 top-10 w-[10.5rem] animate-float rounded-3xl bg-white p-4 shadow-md sm:w-[12rem]"
         style={{ ['--r' as string]: '-6deg' }}
       >
         <p className="mb-2 font-display text-sm font-bold text-slate-600">Tic Tac Toe</p>
@@ -183,7 +211,7 @@ export function HeroArt() {
         </div>
       </div>
       <div
-        className="absolute right-0 top-0 w-[12rem] animate-float rounded-3xl bg-white p-4 shadow-md [animation-delay:-2s] sm:w-[14rem]"
+        className="absolute right-0 top-[22%] w-[11rem] animate-float rounded-3xl bg-white p-4 shadow-md [animation-delay:-2s] sm:w-[13rem]"
         style={{ ['--r' as string]: '5deg' }}
       >
         <p className="font-display text-sm font-bold text-slate-600">Emoji Quiz</p>
@@ -194,10 +222,10 @@ export function HeroArt() {
         </div>
       </div>
       <div
-        className="absolute bottom-0 left-[14%] w-[15rem] animate-float rounded-3xl bg-navy-800 p-4 text-white shadow-md ring-1 ring-white/20 [animation-delay:-4s] sm:w-[17rem]"
+        className="glass absolute bottom-0 left-[12%] w-[14rem] animate-float rounded-3xl p-4 text-white [animation-delay:-4s] sm:w-[16rem]"
         style={{ ['--r' as string]: '-2deg' }}
       >
-        <p className="mb-2 font-display text-sm font-bold text-white/70">Scores</p>
+        <p className="mb-2 font-display text-sm font-bold text-white/80">Scores</p>
         {[
           ['Chandamama', 8, 'w-[88%]', 'bg-sun'],
           ['Mahi', 6, 'w-[66%]', 'bg-mint'],

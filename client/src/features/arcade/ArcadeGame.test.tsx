@@ -110,4 +110,25 @@ describe('ArcadeGame', () => {
     unmount();
     expect(handle.destroy).toHaveBeenCalled();
   });
+
+  it('covers the whole screen when the browser supports it, with a quit button and touch controls over the game', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: true,
+      media: q,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    try {
+      const { container } = show(entry({ controls: 'racer' }));
+      await waitFor(() => expect(handle).toBeDefined());
+      const cover = container.firstElementChild as HTMLElement;
+      expect(cover.className).toContain('fixed');
+      expect(document.body.style.overflow).toBe('hidden');
+      expect(screen.getByRole('button', { name: 'Quit game' })).toBeInTheDocument();
+      // controls are inside the game area, not below it
+      expect(screen.getByRole('region').contains(screen.getByTestId('touch-controls'))).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

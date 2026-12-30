@@ -37,7 +37,10 @@ export function EmptyState({
   page?: boolean;
 }) {
   return (
-    <div className="rounded-3xl bg-white p-8 text-center shadow-sm">
+    <div className="rounded-3xl bg-white p-8 text-center shadow-sm sm:p-12">
+      <p aria-hidden="true" className="mb-3 text-5xl">
+        🌙
+      </p>
       {page ? (
         <h1 className="text-3xl">{title}</h1>
       ) : (

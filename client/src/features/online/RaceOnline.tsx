@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { RACE_GOAL, type RacePos, type RaceView } from '@gamemela/shared';
 import { Avatar } from '../../components/art';
 import { ARCADE_REGISTRY } from '../arcade/registry';
+import { FullscreenButton, IMMERSIVE_WRAP, useImmersive } from '../arcade/Immersive';
 import { TouchControls } from '../arcade/TouchControls';
 import type { GameHandle } from '../arcade/types';
 import { Heading, nameOf, type OnlineScreenProps } from './shared';
@@ -24,6 +25,7 @@ export function RaceOnline({
   clockOffset,
   race,
 }: OnlineScreenProps<RaceView> & { race: RaceLink }) {
+  const wrap = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const handle = useRef<GameHandle | null>(null);
   const offset = useRef(clockOffset);
@@ -43,6 +45,11 @@ export function RaceOnline({
   const [error, setError] = useState<string | null>(null);
   const [late] = useState(() => serverNow() > view.startsAt + LATE_MS);
   const finished = view.phase === 'finished';
+  // Full screen only while racing: results and rewards after the race need the normal page.
+  const { immersive, enter, exit, onFirstTouch, native, nativeOk, toggleNative } = useImmersive(
+    wrap,
+    !late && !finished,
+  );
 
   // Countdown number, ticking until the start.
   useEffect(() => {
@@ -52,9 +59,9 @@ export function RaceOnline({
 
   // On a phone the room-code card sits above the track: bring the track and its buttons into view.
   useEffect(() => {
-    if (!late)
+    if (!late && !immersive)
       host.current?.parentElement?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
-  }, [late, view.startsAt]);
+  }, [late, immersive, view.startsAt]);
 
   // The race itself: mounted once per race, started exactly at the shared start time.
   useEffect(() => {
@@ -123,8 +130,12 @@ export function RaceOnline({
   const racing = !finished && !late && mine === 'racing';
 
   return (
-    <div className="flex flex-col gap-4">
-      <Heading>Turbo Racing</Heading>
+    <div
+      ref={wrap}
+      onPointerDownCapture={onFirstTouch}
+      className={immersive ? IMMERSIVE_WRAP : 'flex flex-col gap-4'}
+    >
+      {!immersive && <Heading>Turbo Racing</Heading>}
 
       {late && !finished && (
         <p role="status" className="rounded-2xl bg-white p-4 text-center shadow-sm">
@@ -138,23 +149,72 @@ export function RaceOnline({
           <div className="flex items-center gap-2">
             <p
               aria-label="Score"
-              className="rounded-full bg-white px-3.5 py-1.5 font-display text-lg font-bold shadow-sm"
+              className={`rounded-full px-3.5 py-1.5 font-display text-lg font-bold ${immersive ? 'glass text-white' : 'bg-white shadow-sm'}`}
             >
               ⭐ {score.toLocaleString()}
             </p>
             <p
               aria-live="off"
-              className="line-clamp-2 min-w-0 flex-1 text-xs font-bold leading-tight text-slate-700 sm:text-sm"
+              className={`line-clamp-2 min-w-0 flex-1 text-xs font-bold leading-tight sm:text-sm ${immersive ? 'sr-only' : 'text-slate-700'}`}
             >
               {info}
             </p>
+            {immersive && <span className="flex-1" />}
+            <FullscreenButton
+              immersive={immersive}
+              native={native}
+              nativeOk={nativeOk}
+              onEnter={enter}
+              onToggleNative={toggleNative}
+            />
+            {immersive && (
+              <button
+                type="button"
+                className="btn btn-light"
+                aria-label="Leave full screen"
+                title="Leave full screen"
+                onClick={exit}
+              >
+                ✕
+              </button>
+            )}
           </div>
           <div
             role="region"
             aria-label="Turbo Racing game area"
-            className="stage relative scroll-mt-20 h-[min(60dvh,600px)] min-h-[320px] overflow-hidden rounded-3xl shadow-md"
+            className={`stage relative overflow-hidden shadow-md ${
+              immersive
+                ? 'min-h-0 flex-1 rounded-2xl'
+                : 'scroll-mt-20 h-[min(60dvh,600px)] min-h-[320px] rounded-3xl'
+            }`}
           >
             <div ref={host} className="absolute inset-0 touch-none" data-testid="race-host" />
+            {immersive && info && (
+              <p
+                aria-hidden="true"
+                className="glass pointer-events-none absolute left-2 top-2 z-10 max-w-[58%] rounded-xl px-2.5 py-1.5 text-xs font-bold leading-snug text-white"
+              >
+                {info}
+              </p>
+            )}
+            {immersive && (
+              <ol
+                aria-label="Live positions"
+                className="glass pointer-events-none absolute right-2 top-2 z-10 grid gap-0.5 rounded-xl px-2.5 py-1.5 text-xs font-bold"
+              >
+                {standings.slice(0, 4).map((p, i) => (
+                  <li key={p.id} className="flex gap-2 whitespace-nowrap">
+                    <span className="text-sun">{i + 1}</span>
+                    <span className="max-w-[6rem] truncate">
+                      {nameOf(view.players, p.id, meId)}
+                    </span>
+                    <span className="ml-auto tabular-nums">
+                      {Math.min(RACE_GOAL, Math.floor(view.progress[p.id]?.d ?? 0))} m
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
             {left > 0 && !finished && (
               <div
                 role="status"
@@ -184,12 +244,17 @@ export function RaceOnline({
                 <p>Could not load the race: {error}</p>
               </div>
             )}
+            {racing && left <= 0 && immersive && (
+              <TouchControls overlay kind="racer" getHandle={() => handle.current} />
+            )}
           </div>
-          {racing && left <= 0 && <TouchControls kind="racer" getHandle={() => handle.current} />}
+          {racing && left <= 0 && !immersive && (
+            <TouchControls kind="racer" getHandle={() => handle.current} />
+          )}
         </>
       )}
 
-      <section aria-label="Standings">
+      <section aria-label="Standings" hidden={immersive}>
         <ol className="divide-y divide-ink/10 overflow-hidden rounded-3xl bg-white shadow-sm">
           {standings.map((p, i) => {
             const pr = view.progress[p.id];

@@ -13,18 +13,27 @@ const hold = (handle: () => GameHandle | null, a: ControlAction) => {
 const touchBtn =
   'grid size-16 touch-manipulation select-none place-items-center rounded-full border-2 border-white/60 bg-navy-900/70 text-2xl text-white active:bg-navy-700';
 
-const PADS = {
+/** Left-thumb group, right-thumb group. */
+const GROUPS = {
   dpad: [
-    ['left', '◀'],
-    ['up', '▲'],
-    ['down', '▼'],
-    ['right', '▶'],
+    [
+      ['left', '◀'],
+      ['right', '▶'],
+    ],
+    [
+      ['up', '▲'],
+      ['down', '▼'],
+    ],
   ],
   racer: [
-    ['left', '◀'],
-    ['right', '▶'],
-    ['brake', '🛑'],
-    ['nitro', '🔥'],
+    [
+      ['left', '◀'],
+      ['right', '▶'],
+    ],
+    [
+      ['brake', '🛑'],
+      ['nitro', '🔥'],
+    ],
   ],
 } as const;
 
@@ -35,47 +44,68 @@ const PADS = {
 export function TouchControls({
   kind,
   getHandle,
+  overlay = false,
 }: {
   kind: 'runner' | 'racer' | 'dpad';
   getHandle: () => GameHandle | null;
+  /** Full-screen play: thumb-sized buttons float over the bottom corners of the game. */
+  overlay?: boolean;
 }) {
+  const btn = overlay
+    ? `${touchBtn} pointer-events-auto !bg-navy-950/55 backdrop-blur-sm`
+    : touchBtn;
+  const group = overlay ? 'pointer-events-auto flex gap-3' : 'contents';
   return (
     <div
-      className="hidden justify-center gap-3 pointer-coarse:flex max-sm:flex"
+      className={
+        overlay
+          ? 'pointer-events-none absolute inset-x-0 bottom-3 z-10 hidden items-end justify-between px-3 pointer-coarse:flex max-sm:flex'
+          : 'hidden justify-center gap-3 pointer-coarse:flex max-sm:flex'
+      }
       data-testid="touch-controls"
     >
       {kind === 'runner' ? (
         <>
-          <button
-            type="button"
-            aria-label="Left"
-            className={touchBtn}
-            onPointerDown={() => getHandle()?.control?.('left')}
-          >
-            ◀
-          </button>
-          <button
-            type="button"
-            aria-label="Jump"
-            className={touchBtn}
-            onPointerDown={() => getHandle()?.control?.('jump')}
-          >
-            ⏫
-          </button>
-          <button
-            type="button"
-            aria-label="Right"
-            className={touchBtn}
-            onPointerDown={() => getHandle()?.control?.('right')}
-          >
-            ▶
-          </button>
+          <div className={group}>
+            <button
+              type="button"
+              aria-label="Left"
+              className={btn}
+              onPointerDown={() => getHandle()?.control?.('left')}
+            >
+              ◀
+            </button>
+          </div>
+          <div className={group}>
+            <button
+              type="button"
+              aria-label="Jump"
+              className={btn}
+              onPointerDown={() => getHandle()?.control?.('jump')}
+            >
+              ⏫
+            </button>
+          </div>
+          <div className={group}>
+            <button
+              type="button"
+              aria-label="Right"
+              className={btn}
+              onPointerDown={() => getHandle()?.control?.('right')}
+            >
+              ▶
+            </button>
+          </div>
         </>
       ) : (
-        PADS[kind].map(([a, label]) => (
-          <button key={a} type="button" aria-label={a} className={touchBtn} {...hold(getHandle, a)}>
-            {label}
-          </button>
+        GROUPS[kind].map((g, i) => (
+          <div key={i} className={group}>
+            {g.map(([a, label]) => (
+              <button key={a} type="button" aria-label={a} className={btn} {...hold(getHandle, a)}>
+                {label}
+              </button>
+            ))}
+          </div>
         ))
       )}
     </div>

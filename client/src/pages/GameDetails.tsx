@@ -26,8 +26,8 @@ export function GameDetails() {
       <Link to="/games" className="btn self-start text-indigo-700">
         ← All games
       </Link>
-      <header className="overflow-hidden rounded-3xl bg-white shadow-sm">
-        <GameArt game={g} className="h-40 sm:h-56" />
+      <header className="overflow-hidden rounded-3xl bg-white shadow-md ring-1 ring-indigo-100">
+        <GameArt game={g} className="h-48 sm:h-64" />
         <div className="p-5 sm:p-8">
           <h1 className="text-4xl sm:text-5xl">{g.title}</h1>
           <p className="mt-2 max-w-prose text-lg text-slate-700">{g.description}</p>
@@ -58,7 +58,7 @@ export function GameDetails() {
             <li key={s} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm">
               <span
                 aria-hidden="true"
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-600 font-display font-bold text-white"
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-navy-700 font-display font-bold text-white shadow-md"
               >
                 {i + 1}
               </span>

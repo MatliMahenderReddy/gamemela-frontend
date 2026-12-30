@@ -250,7 +250,14 @@ function RoomView({ creds }: { creds: StoredRoom }) {
         </div>
       </header>
 
-      <section aria-labelledby="code-h" className="stage rounded-3xl p-5 text-center shadow-md">
+      <section
+        aria-labelledby="code-h"
+        className="stage relative overflow-hidden rounded-3xl p-5 text-center shadow-md"
+      >
+        <div
+          aria-hidden="true"
+          className="moon pointer-events-none absolute -right-5 -top-5 size-20 opacity-80"
+        />
         <h2 id="code-h" className="text-base font-bold text-white/75">
           Room code
         </h2>
@@ -269,7 +276,7 @@ function RoomView({ creds }: { creds: StoredRoom }) {
               onClick={() =>
                 void navigator
                   .share({
-                    title: 'GameMela',
+                    title: 'Moon World',
                     text: `Join my ${game?.title ?? 'game'} room!`,
                     url: inviteUrl,
                   })

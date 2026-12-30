@@ -44,10 +44,16 @@ export function CreateRoom() {
   return (
     <form
       onSubmit={submit}
-      className="mx-auto flex max-w-xl flex-col gap-5 rounded-3xl bg-white p-5 shadow-sm sm:p-8"
+      className="mx-auto flex max-w-xl flex-col gap-5 overflow-hidden rounded-3xl bg-white p-5 shadow-md ring-1 ring-indigo-100 sm:p-8"
       noValidate
     >
-      <h1 className="text-3xl sm:text-4xl">Create a room</h1>
+      <div>
+        <p className="eyebrow">Host a game night</p>
+        <h1 className="text-3xl sm:text-4xl">Create a room</h1>
+        <p className="mt-1 text-slate-700">
+          Pick a game, then share the 5-letter code with your friends.
+        </p>
+      </div>
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 font-bold">Choose a game</legend>
@@ -56,7 +62,7 @@ export function CreateRoom() {
             key={g.slug}
             className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-2 p-3 ${
               g.slug === slug
-                ? 'border-indigo-600 bg-indigo-50 ring-4 ring-indigo-500/15'
+                ? 'border-indigo-600 bg-indigo-50 ring-4 ring-indigo-500/15 shadow-violet'
                 : 'border-ink/15 bg-white hover:border-ink/40'
             }`}
           >
