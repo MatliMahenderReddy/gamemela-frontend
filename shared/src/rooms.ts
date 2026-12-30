@@ -94,6 +94,8 @@ export const ROOM_EVENTS = {
   settings: 'room:settings',
   action: 'game:action',
   gameState: 'game:state',
+  /** Live car positions in a Turbo Racing room. Relayed to the other players, never stored. */
+  racePos: 'race:pos',
   start: 'game:start',
   rematch: 'room:rematch',
   close: 'room:close',
@@ -108,6 +110,13 @@ export const roomAuthPayloadSchema = z.object({
 export const settingsPayloadSchema = z.object({ settings: z.record(z.string(), z.unknown()) });
 export const actionPayloadSchema = z.object({ action: z.unknown() });
 export const readyPayloadSchema = z.object({ ready: z.boolean() });
+/** One car's position. Bounds are generous but finite, so junk never reaches other players. */
+export const racePosPayloadSchema = z.object({
+  x: z.number().finite().min(-12).max(12),
+  d: z.number().finite().min(0).max(20_000),
+  v: z.number().finite().min(0).max(300),
+});
+export type RacePos = z.infer<typeof racePosPayloadSchema>;
 export const emptyPayloadSchema = z.undefined().or(z.null()).or(z.object({}).strict());
 
 export type Ack<T = object> = ({ ok: true } & T) | { ok: false; code: string; message: string };

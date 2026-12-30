@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { GAMES, roomCodeSchema, type PublicRoom } from '@gamemela/shared';
+import { GAMES, roomCodeSchema, type PublicRoom, type Reward } from '@gamemela/shared';
 import { Banner } from '../features/games/components';
+import { recordSession } from '../features/progress/store';
+import { RewardCard } from '../features/progress/RewardCard';
 import { Avatar } from '../components/art';
 import { ONLINE_SETTING_FIELDS, OnlineGame } from '../features/online/OnlineGame';
 import { useRoom } from '../features/rooms/useRoom';
@@ -154,6 +156,31 @@ function RoomView({ creds }: { creds: StoredRoom }) {
     if (r.ended) clearRoom(creds.code);
   }, [r.ended, creds.code]);
 
+  // Reward each finished online game once per player. gameId is unique per started game, so a
+  // reconnect or page reload cannot pay twice and a rematch is a new game.
+  const [reward, setReward] = useState<Reward | null>(null);
+  const rewardedKey = useRef<string | null>(null);
+  const gameSlug = r.room?.gameSlug;
+  const live = r.game;
+  useEffect(() => {
+    if (!live?.finished || !live.results || !live.gameId || !gameSlug) {
+      if (!live?.finished) setReward(null);
+      return;
+    }
+    const key = `${creds.code}:${live.gameId}`;
+    if (rewardedKey.current === key) return;
+    rewardedKey.current = key;
+    setReward(
+      recordSession({
+        sessionId: key,
+        slug: gameSlug,
+        score: live.results.scores[creds.playerId] ?? 0,
+        won: live.results.winnerIds.includes(creds.playerId),
+        finished: true,
+      }),
+    );
+  }, [live, gameSlug, creds.code, creds.playerId]);
+
   if (r.ended)
     return (
       <EmptyState title="You are out of this room">
@@ -299,10 +326,12 @@ function RoomView({ creds }: { creds: StoredRoom }) {
               meId={creds.playerId}
               clockOffset={r.clockOffset}
               send={r.sendAction}
+              race={{ onPos: r.onRacePos, sendPos: r.sendRacePos }}
             />
           ) : (
             <Loading label="Starting the game…" />
           )}
+          {reward && <RewardCard reward={reward} />}
           {room.players.some((p) => !p.connected) && (
             <p role="status" className="text-center text-sm text-slate-700">
               Offline:{' '}

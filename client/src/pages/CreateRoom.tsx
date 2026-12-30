@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { nicknameSchema } from '@gamemela/shared';
+import { ONLINE_GAME_MODULES, nicknameSchema } from '@gamemela/shared';
 import { playersLabel } from '../components/GameCard';
 import { EmptyState, ErrorState, Loading } from '../components/States';
 import { loadNickname, saveNickname, saveRoom } from '../features/rooms/session';
@@ -72,7 +72,9 @@ export function CreateRoom() {
             </span>
             <span className="flex flex-col">
               <span className="font-semibold">{g.title}</span>
-              <span className="text-sm text-slate-600">{playersLabel(g)}</span>
+              <span className="text-sm text-slate-600">
+                {playersLabel(ONLINE_GAME_MODULES[g.slug] ?? g)}
+              </span>
             </span>
           </label>
         ))}

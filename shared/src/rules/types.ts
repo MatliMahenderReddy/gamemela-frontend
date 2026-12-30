@@ -102,6 +102,8 @@ export interface OnlineGameModule<State, Action, View, Settings> extends GameMod
 
 /** What the server sends a player after every state change. */
 export interface GameStatePayload<View = unknown> {
+  /** Unique per started game; changes on rematch. */
+  gameId?: string;
   version: number;
   view: View;
   deadlineAt: number | null;

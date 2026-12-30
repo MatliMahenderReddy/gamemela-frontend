@@ -17,11 +17,13 @@
     "@fontsource/noto-sans-telugu": "^6.0.0",
     "@gamemela/shared": "*",
     "i18next": "^27.2.17",
+    "phaser": "^3.90.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^18.0.5",
     "react-router-dom": "^7.18.8",
     "socket.io-client": "^4.8.4",
+    "three": "^0.170.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -31,6 +33,7 @@
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^5.0.0",
     "axe-core": "^4.14.1",
     "jsdom": "^29.1.1",

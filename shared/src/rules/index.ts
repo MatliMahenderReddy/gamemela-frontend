@@ -28,3 +28,4 @@ export * from './ludo';
 export * from './would-you-rather';
 export * from './who-knows-me-best';
 export * from './dumb-charades';
+export * from './turbo-racing';

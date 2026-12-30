@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import type { GameMeta, GameResults, Player } from '@gamemela/shared';
+import type { GameMeta, GameResults, Player, Reward } from '@gamemela/shared';
+import { RewardCard } from '../progress/RewardCard';
 import { Avatar } from '../../components/art';
 
 export function Scoreboard({
@@ -79,12 +80,16 @@ export function Results({
   players,
   results,
   competitive,
+  reward,
+  best,
   onPlayAgain,
 }: {
   game: GameMeta;
   players: Player[];
   results: GameResults;
   competitive: boolean;
+  reward?: Reward | null;
+  best?: number;
   onPlayAgain: () => void;
 }) {
   const ranked = [...players].sort(
@@ -139,6 +144,7 @@ export function Results({
           ))}
         </ol>
       )}
+      {reward && <RewardCard reward={reward} best={best} />}
       <div className="grid gap-3 sm:grid-cols-3">
         <button type="button" className="btn btn-primary" onClick={onPlayAgain}>
           Play again

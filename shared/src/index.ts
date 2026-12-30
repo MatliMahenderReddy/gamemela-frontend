@@ -11,3 +11,4 @@ export * from './rooms';
 export * from './content/online';
 export * from './packs';
 export * from './content/packs';
+export * from './rewards';

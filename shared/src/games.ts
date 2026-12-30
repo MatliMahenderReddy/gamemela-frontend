@@ -1,6 +1,16 @@
 import { z } from 'zod';
 
-export const GAME_CATEGORIES = ['guessing', 'family', 'couples', 'brain', 'board', 'kids'] as const;
+export const GAME_CATEGORIES = [
+  'guessing',
+  'family',
+  'couples',
+  'brain',
+  'board',
+  'kids',
+  'arcade',
+  'puzzle',
+  'racing',
+] as const;
 export const GAME_MODES = ['solo', 'oneDevice', 'online'] as const;
 export const GAME_STATUSES = ['published', 'planned', 'disabled'] as const;
 
@@ -11,6 +21,9 @@ export const CATEGORY_LABELS: Record<(typeof GAME_CATEGORIES)[number], string> =
   brain: 'Brain & memory',
   board: 'Board games',
   kids: 'Kids & elders',
+  arcade: 'Arcade & adventure',
+  puzzle: 'Puzzle',
+  racing: 'Racing',
 };
 
 export const MODE_LABELS: Record<(typeof GAME_MODES)[number], string> = {

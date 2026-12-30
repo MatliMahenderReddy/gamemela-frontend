@@ -10,6 +10,9 @@ export const CATEGORY_STYLE: Record<GameCategory, { from: string; to: string; ic
   brain: { from: '#2dd4a7', to: '#0e8f9e', icon: '🧠' },
   board: { from: '#4cc3ff', to: '#4f6bff', icon: '♟️' },
   kids: { from: '#a3e635', to: '#22c3a0', icon: '🧸' },
+  arcade: { from: '#8b5cf6', to: '#ec4899', icon: '🕹️' },
+  puzzle: { from: '#06b6d4', to: '#6366f1', icon: '🧩' },
+  racing: { from: '#f97316', to: '#dc2626', icon: '🏁' },
 };
 
 export const gradientOf = (c: GameCategory) =>

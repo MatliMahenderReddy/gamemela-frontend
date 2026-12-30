@@ -1,9 +1,18 @@
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { createQuizModule, type GameMeta, type Player, type QuizPack } from '@gamemela/shared';
+import {
+  createQuizModule,
+  type GameMeta,
+  type Player,
+  type QuizPack,
+  type Reward,
+} from '@gamemela/shared';
+import { getProgress, newSessionId, recordSession } from '../features/progress/store';
 import { GameArt } from '../components/art';
 import { ErrorState, Loading } from '../components/States';
 import { HowToPlay, QuitButton, Results, Scoreboard } from '../features/games/components';
+import { ARCADE_REGISTRY } from '../features/arcade/registry';
+import { ArcadeGame } from '../features/arcade/ArcadeGame';
 import { GAME_REGISTRY, type GameEntry } from '../features/games/registry';
 import { useLocalGame } from '../features/games/useLocalGame';
 import { useFetch } from '../hooks/useFetch';
@@ -154,6 +163,22 @@ function Session({
   const { state, dispatch, error } = useLocalGame(module, config);
   const finished = module.isFinished(state);
   const results = module.getResults(state);
+  const sessionId = useRef(newSessionId());
+  const [reward, setReward] = useState<Reward | null>(null);
+  const rewarded = useRef(false);
+
+  // One reward per finished session, even if this component re-renders or effects run twice.
+  useEffect(() => {
+    if (!finished || rewarded.current) return;
+    rewarded.current = true;
+    const score = Math.max(0, ...Object.values(results.scores));
+    const won =
+      module.competitive &&
+      (config.players.length === 1 ? score > 0 : results.winnerIds.length > 0);
+    setReward(
+      recordSession({ sessionId: sessionId.current, slug: game.slug, score, won, finished: true }),
+    );
+  }, [finished, results, module.competitive, config.players.length, game.slug]);
 
   if (finished)
     return (
@@ -162,6 +187,8 @@ function Session({
         players={config.players}
         results={results}
         competitive={module.competitive}
+        reward={reward}
+        best={getProgress().games[game.slug]?.best}
         onPlayAgain={onRestart}
       />
     );
@@ -231,6 +258,7 @@ function PlayGame({ slug }: { slug: string }) {
   const [config, setConfig] = useState<Config | null>(null);
   const [run, setRun] = useState(0);
   const baseEntry = GAME_REGISTRY[slug];
+  const arcade = ARCADE_REGISTRY[slug];
   const { entry, packState, reloadPack } = usePackEntry(baseEntry, slug);
 
   if (state.status === 'loading') return <Loading />;
@@ -239,6 +267,26 @@ function PlayGame({ slug }: { slug: string }) {
     return <ErrorState message={state.error.message} onRetry={reload} />;
   }
   const game = state.data;
+
+  if (arcade && game.status === 'published')
+    return (
+      <div className="mx-auto flex max-w-3xl flex-col gap-4">
+        <header className="flex items-center gap-4">
+          <GameArt
+            game={game}
+            className="size-16 shrink-0 rounded-2xl [&>div>span]:size-11 [&>div>span]:rounded-xl [&>div>span]:text-2xl"
+          />
+          <h1 className="text-3xl sm:text-4xl">{game.title}</h1>
+        </header>
+        <HowToPlay steps={game.howToPlay} />
+        <ArcadeGame key={slug} game={game} entry={arcade} />
+        <div>
+          <Link to={`/games/${slug}`} className="btn btn-secondary">
+            Quit
+          </Link>
+        </div>
+      </div>
+    );
 
   if (!entry || !baseEntry || game.status !== 'published')
     return (

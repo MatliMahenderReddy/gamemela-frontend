@@ -3,6 +3,7 @@ import {
   type CharadesView,
   type GameStatePayload,
   type LudoView,
+  type RaceView,
   type Player,
   type TttView,
   type WkmbView,
@@ -10,6 +11,7 @@ import {
 } from '@gamemela/shared';
 import { DcOnline } from './DcOnline';
 import { LudoOnline } from './LudoOnline';
+import { RaceOnline, type RaceLink } from './RaceOnline';
 import { FinalResults, type Send } from './shared';
 import { TttOnline } from './TttOnline';
 import { WkmbOnline } from './WkmbOnline';
@@ -26,6 +28,7 @@ const opts = (vals: number[], suffix = ''): Array<[string, string]> =>
 /** Host-editable options per game (the server validates them again). */
 export const ONLINE_SETTING_FIELDS: Record<string, SettingField[]> = {
   'tic-tac-toe': [],
+  'turbo-racing': [],
   ludo: [{ key: 'seconds', label: 'Seconds per move', options: opts([20, 30, 45, 60]) }],
   'would-you-rather': [
     { key: 'rounds', label: 'Rounds', options: opts([5, 8, 10, 15]) },
@@ -48,6 +51,7 @@ export function OnlineGame({
   meId,
   clockOffset,
   send,
+  race,
 }: {
   slug: string;
   game: GameStatePayload;
@@ -55,6 +59,8 @@ export function OnlineGame({
   meId: string;
   clockOffset: number;
   send: Send;
+  /** Live car positions, for games that stream them (Turbo Racing). */
+  race?: RaceLink;
 }) {
   const common = { deadlineAt: game.deadlineAt, clockOffset, meId, send };
   const competitive = ONLINE_GAME_MODULES[slug]?.competitive ?? false;
@@ -65,6 +71,9 @@ export function OnlineGame({
       {slug === 'ludo' && <LudoOnline view={game.view as LudoView} {...common} />}
       {slug === 'would-you-rather' && <WyrOnline view={game.view as WyrView} {...common} />}
       {slug === 'who-knows-me-best' && <WkmbOnline view={game.view as WkmbView} {...common} />}
+      {slug === 'turbo-racing' && race && (
+        <RaceOnline view={game.view as RaceView} race={race} {...common} />
+      )}
       {slug === 'dumb-charades' && <DcOnline view={game.view as CharadesView} {...common} />}
       {game.finished && game.results && (
         <FinalResults players={players} results={game.results} competitive={competitive} />

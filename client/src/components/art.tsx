@@ -135,6 +135,12 @@ export const KeyIcon = () => (
     <path d="M11 12l9-9M17 6l3 3" />
   </svg>
 );
+export const TrophyIcon = () => (
+  <svg {...iconProps}>
+    <path d="M8 4h8v5a4 4 0 01-8 0V4z" />
+    <path d="M8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8" />
+  </svg>
+);
 export const UsersIcon = () => (
   <svg {...iconProps} className="size-4">
     <circle cx="9" cy="8" r="3.5" />

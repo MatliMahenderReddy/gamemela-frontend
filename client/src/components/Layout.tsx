@@ -1,16 +1,19 @@
 import { useTranslation } from 'react-i18next';
 import { NavLink, Link, Outlet } from 'react-router-dom';
-import { GridIcon, HomeIcon, KeyIcon, Logo } from './art';
+import { GridIcon, HomeIcon, KeyIcon, Logo, TrophyIcon } from './art';
+import { useProgress } from '../features/progress/store';
+import { levelOf } from '@gamemela/shared';
 
 /**
  * On phones the main navigation is a bottom tab bar (thumb reach); from `sm` up it sits in the header.
  * It is one <nav>, only repositioned with CSS, so there is a single landmark.
  */
 const tab =
-  'navlink flex-1 flex-col justify-center gap-0.5 !rounded-2xl !px-1 text-xs sm:flex-none sm:flex-row sm:gap-2 sm:!px-4 sm:text-base';
+  'navlink flex-1 flex-col justify-center gap-0.5 !rounded-2xl !px-1 text-xs sm:flex-none sm:flex-row sm:gap-2 sm:!px-3 sm:text-base';
 
 export function Layout() {
   const { t } = useTranslation();
+  const progress = useProgress();
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:p-3">
@@ -26,6 +29,17 @@ export function Layout() {
             GameMela
           </Link>
           <div className="flex items-center gap-2">
+            <Link
+              to="/profile"
+              aria-label={`Your progress: ${progress.coins} coins, level ${levelOf(progress.xp)}`}
+              className="hidden min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 text-sm font-bold shadow-sm md:flex"
+            >
+              <span aria-hidden="true">🪙</span>
+              {progress.coins}
+              <span aria-hidden="true" className="text-indigo-700">
+                Lv {levelOf(progress.xp)}
+              </span>
+            </Link>
             <nav
               aria-label="Main"
               className="fixed inset-x-0 bottom-0 z-20 flex gap-1 border-t border-ink/10 bg-white/95 px-2 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-1 shadow-[0_-8px_24px_-12px_rgb(11_16_48/0.25)] backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none"
@@ -41,6 +55,10 @@ export function Layout() {
               <NavLink to="/join" className={tab}>
                 <KeyIcon />
                 {t('nav.join')}
+              </NavLink>
+              <NavLink to="/profile" className={tab}>
+                <TrophyIcon />
+                {t('nav.profile')}
               </NavLink>
             </nav>
           </div>

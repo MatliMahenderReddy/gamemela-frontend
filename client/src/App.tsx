@@ -8,6 +8,7 @@ import { NotFound } from './pages/NotFound';
 import { CreateRoom } from './pages/CreateRoom';
 import { JoinRoom } from './pages/JoinRoom';
 import { Room } from './pages/Room';
+import { Profile } from './pages/Profile';
 
 export function App() {
   return (
@@ -21,6 +22,7 @@ export function App() {
         <Route path="join" element={<JoinRoom />} />
         <Route path="join/:code" element={<JoinRoom />} />
         <Route path="room/:code" element={<Room />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

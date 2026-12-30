@@ -17,7 +17,14 @@ const POPULAR = [
   'rapid-fire',
   'spin-the-wheel',
 ];
-const NEW = ['ludo', 'telugu-riddles', 'dumb-charades', 'who-knows-me-best', 'tic-tac-toe', 'ludo'];
+const NEW = [
+  'turbo-racing',
+  'jewel-blast',
+  'sky-runner',
+  'color-sort',
+  'treasure-hunt',
+  'party-challenge',
+];
 
 const pick = (all: GameMeta[], slugs: string[]) =>
   slugs.map((s) => all.find((g) => g.slug === s)).filter((g): g is GameMeta => !!g);
